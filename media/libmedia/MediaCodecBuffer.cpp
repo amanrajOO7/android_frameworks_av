@@ -52,11 +52,16 @@ size_t MediaCodecBuffer::offset() const {
 }
 
 status_t MediaCodecBuffer::setRange(size_t offset, size_t size) {
+#ifdef USE_LEGACY_MEDIACODECBUFFER_SETRANGE
+    mBuffer->setRange(offset, size);
+    return OK;
+#else
     if (offset > mBuffer->capacity() || size > mBuffer->capacity() - offset) {
         return BAD_VALUE;
     }
     mBuffer->setRange(offset, size);
     return OK;
+#endif
 }
 
 sp<AMessage> MediaCodecBuffer::meta() {
